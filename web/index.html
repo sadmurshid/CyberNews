@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Hard CSP: no inline/remote scripts beyond our own app.js; no plugins.
+       Article images may load over https; everything else is blocked.
+       This is an extra wall on top of server-side sanitisation. -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none';
+                 script-src 'self';
+                 style-src 'self' 'unsafe-inline';
+                 img-src 'self' https: data:;
+                 font-src 'self';
+                 connect-src 'self';
+                 base-uri 'none';
+                 form-action 'none';
+                 frame-src 'none';
+                 object-src 'none';" />
+  <title>CyberNews</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark">⬡</span>
+        <span class="brand-text">Cyber<strong>News</strong></span>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active" data-view="feed"><span>📰</span> Top Stories</button>
+        <button class="nav-item" data-view="videos"><span>🎬</span> Videos</button>
+        <button class="nav-item" data-view="bookmarks"><span>🔖</span> Bookmarks</button>
+        <button class="nav-item" data-view="history"><span>🕘</span> History</button>
+        <button class="nav-item" data-view="health"><span>🩺</span> Feed health <span class="nav-badge hidden" id="healthBadge"></span></button>
+        <button class="nav-item" data-view="settings"><span>⚙️</span> Settings</button>
+      </nav>
+
+      <div class="filter-block" id="tagFilterBlock">
+        <div class="filter-head">
+          <span>Tags</span>
+          <button class="mini-btn" id="clearTags" title="Clear tag filters">clear</button>
+        </div>
+        <div class="hint">click = include · right-click = exclude</div>
+        <div class="chips" id="tagChips"></div>
+      </div>
+
+      <div class="filter-block" id="sourceFilterBlock">
+        <div class="filter-head"><span>Sources</span></div>
+        <div class="chips sources" id="sourceChips"></div>
+      </div>
+
+      <div class="sidebar-foot">
+        <button class="mini-btn" id="shortcutsBtn" title="Keyboard shortcuts (?)">⌨ Shortcuts</button>
+        <span id="privacyBadge" title="Articles are reader-extracted and sanitised locally. Page scripts never run.">🛡️ No-JS reader mode</span>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <header class="topbar">
+        <div class="search">
+          <span class="search-ico">🔎</span>
+          <input id="searchInput" type="text" placeholder="Search headlines…" autocomplete="off" />
+        </div>
+        <div class="seg" id="typeSeg">
+          <button data-type="all" class="active">All</button>
+          <button data-type="news">News</button>
+          <button data-type="video">Video</button>
+        </div>
+        <div class="topbar-actions">
+          <button id="kevBtn" class="ghost-btn" title="Only stories mentioning a CVE on CISA's Known Exploited Vulnerabilities list">
+            🔥 Exploited <span class="badge" id="kevCount">0</span>
+          </button>
+          <button id="unreadBtn" class="ghost-btn" title="Hide stories you've already read (u)">
+            ● Unread <span class="badge" id="unreadCount">0</span>
+          </button>
+          <button id="markAllBtn" class="icon-btn" title="Mark all visible as read (Shift+A)">✓</button>
+          <button id="paywallBtn" class="ghost-btn" title="Articles that only served a teaser">
+            🔒 Paywalled <span class="badge" id="paywallCount">0</span>
+          </button>
+          <label class="switch" title="Only show fully-loaded articles">
+            <input type="checkbox" id="strictToggle" /> <span>Full-only</span>
+          </label>
+          <button id="themeBtn" class="icon-btn" title="Toggle theme">🌙</button>
+          <button id="refreshBtn" class="primary-btn">⟳ Refresh</button>
+        </div>
+      </header>
+
+      <div class="status-line" id="statusLine"></div>
+
+      <section id="viewRoot" class="view-root"></section>
+    </main>
+  </div>
+
+  <!-- Reader overlay -->
+  <div id="reader" class="reader hidden">
+    <div class="reader-scrim" data-close="1"></div>
+    <article class="reader-panel">
+      <div class="reader-bar">
+        <div class="reader-bar-left">
+          <button class="icon-btn" id="readerClose" title="Close">✕</button>
+          <span id="readerSource" class="reader-source"></span>
+        </div>
+        <div class="reader-bar-right">
+          <span class="zoom-grp" title="Text size">
+            <button id="zoomOut" aria-label="Smaller text">A−</button>
+            <span class="zoom-lvl" id="zoomLevel">100%</span>
+            <button id="zoomIn" aria-label="Larger text">A+</button>
+          </span>
+          <button class="icon-btn" id="readerMax" title="Maximize / restore width">⤢</button>
+          <button class="chip-btn" id="readerBookmark">🔖 Save</button>
+          <button class="chip-btn" id="readerOriginal">↗ Original</button>
+        </div>
+      </div>
+      <div class="reader-body" id="readerBody"></div>
+    </article>
+  </div>
+
+  <!-- link hover URL bar + right-click link menu -->
+  <div id="linkHover" class="link-hover hidden"></div>
+  <div id="linkMenu" class="link-menu hidden"></div>
+
+  <!-- small folder picker / toast -->
+  <div id="toast" class="toast hidden"></div>
+  <div id="modal" class="modal hidden">
+    <div class="modal-scrim" data-close="1"></div>
+    <div class="modal-box" id="modalBox"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

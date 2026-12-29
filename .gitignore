@@ -1,0 +1,25 @@
+# Python / venv
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Build artifacts
+build/
+dist/
+*.spec
+install.log
+
+# Runtime / personal data (never commit)
+# - data/ holds the SQLite cache, reading history and bookmarks
+# - config/config.yaml is your live config, seeded from config.example.yaml
+data/
+config/config.yaml
+*.opml
+
+# OS / editor noise
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/

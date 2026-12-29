@@ -1,0 +1,15 @@
+# CyberNews - Phase 1 (Windows desktop) dependencies.
+# Loose lower bounds so pip can pick wheels built for your Python version
+# (you're on 3.14, which is newer than most pinned releases).
+pywebview>=5.3          # native chromeless window hosting the dashboard
+feedparser>=6.0.11      # RSS / Atom parsing
+requests>=2.32          # fetching article pages
+trafilatura>=1.12       # robust main-content / full-text extraction
+beautifulsoup4>=4.12    # HTML parsing for paywall checks + fallback
+bleach>=6.1             # HTML sanitisation (defence in depth)
+lxml>=5.2               # fast parser backend for trafilatura/bs4
+PyYAML>=6.0             # read/write the editable config
+python-dateutil>=2.9    # lenient date parsing
+plyer>=2.1              # desktop notifications (priority alerts)
+# Windows webview backend for pywebview (EdgeChromium/WebView2):
+pythonnet>=3.0 ; platform_system == "Windows"

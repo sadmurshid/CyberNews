@@ -1,0 +1,146 @@
+# ============================================================================
+#  CyberNews - configuration template
+#  On first run this file is copied to config/config.yaml (your private, live
+#  config, which is git-ignored). Edit config.yaml - or this template - to add
+#  or change sources, tags, mutes and alerts. Changes apply on the next refresh.
+# ============================================================================
+
+settings:
+  refresh_minutes: 20            # interval for the background auto-refresh
+  fetch_deadline_seconds: 25     # hard cap on the whole feed-fetch phase; a
+                                 # slow feed is skipped this round, tried next
+  fetch_on_launch: false         # false = show saved news at startup and wait
+                                 # for a manual Refresh (don't auto-collect)
+  auto_refresh: true             # periodic background refresh while app is open
+  cve_enrichment: true           # CVSS (NVD), EPSS (FIRST), CISA KEV badges for
+                                 # CVE ids found in articles. Sends CVE ids only.
+  nvd_api_key: ""                # optional free key from nvd.nist.gov: 10x faster
+                                 # CVSS lookups. Keep this file private.
+  hide_read: false               # hide articles you've already read
+  prefetch_count: 40             # extraction batch size (ALL pending still drain)
+  strict_full_content: true      # only show fully-loaded articles; teasers go
+                                 # to the "Paywalled" bucket
+  max_age_days: 14               # drop items older than this from the dashboard
+  theme: dark                    # dark | light  (toggle in the app any time)
+  open_videos_externally: true   # videos open in your real browser
+  request_timeout: 15
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) CyberNews/1.0 (+reader)"
+
+# ----------------------------------------------------------------------------
+# Priority alerts: desktop toast / digest when fresh items hit these keywords.
+# ----------------------------------------------------------------------------
+alerts:
+  enabled: true
+  digest: false                  # false = toast per hit, true = one daily digest
+  keywords:
+    - wazuh
+    - burp suite
+    - n8n
+    - flipper zero
+    - "project zero"
+    - "actively exploited"
+    - "zero-day"
+    - "known exploited"
+
+# ----------------------------------------------------------------------------
+# Muted keywords/regex: any item whose title/text matches is hidden.
+# Lines starting with "re:" are treated as regular expressions.
+# ----------------------------------------------------------------------------
+mute:
+  - sponsored webinar
+  - "re:(?i)\\bcrypto(currency)? (price|prediction|airdrop)\\b"
+
+# ----------------------------------------------------------------------------
+# TAGS: a tag matches when ANY of its keywords appear in the title / summary /
+# extracted text (case-insensitive). Add, rename, or delete freely.
+# ----------------------------------------------------------------------------
+tags:
+  - name: Pentest / Offensive
+    color: "#ef4444"
+    keywords: [pentest, "penetration test", vapt, "red team", offensive security, exploit, "privilege escalation", "lateral movement", c2, "command and control", metasploit, "cobalt strike"]
+  - name: Web / App Security
+    color: "#f59e0b"
+    keywords: [owasp, sqli, "sql injection", xss, csrf, ssrf, "web security", burp, "web app", dast, "api security", deserialization, rce, "path traversal", portswigger]
+  - name: Wireless / RF
+    color: "#10b981"
+    keywords: [wifi, "wi-fi", wpa, wpa2, wpa3, aircrack, bettercap, "air-gapped", bluetooth, "flipper zero", rfid, nfc, sdr, zigbee, "rogue ap", "evil twin"]
+  - name: Firmware / Hardware / IoT
+    color: "#06b6d4"
+    keywords: [firmware, embedded, iot, binwalk, ghidra, radare2, "reverse engineer", "hardware hacking", uart, jtag, "bus pirate", bootloader, soc, microcontroller, "supply chain"]
+  - name: Malware / RE
+    color: "#a855f7"
+    keywords: [malware, ransomware, trojan, "reverse engineering", "threat actor", apt, botnet, loader, "c2 framework", obfuscation, packer, rootkit, infostealer]
+  - name: SOC / Blue Team / SIEM
+    color: "#3b82f6"
+    keywords: [wazuh, siem, soc, "blue team", "threat hunting", "detection engineering", sigma, yara, edr, xdr, "incident response", splunk, elastic, n8n, "log analysis"]
+  - name: CVE / Threat Intel
+    color: "#e11d48"
+    keywords: [cve-, "zero-day", 0day, "known exploited", "actively exploited", patch, advisory, vulnerability, "proof of concept", poc, cisa, nvd, kev]
+  - name: AI / LLM Security
+    color: "#8b5cf6"
+    keywords: ["prompt injection", "llm security", "ai security", jailbreak, "model security", agentic, "ai agent", "mcp server", "data poisoning", adversarial]
+  - name: Cloud Security
+    color: "#0ea5e9"
+    keywords: [aws, azure, gcp, kubernetes, k8s, "cloud security", s3, iam, container, terraform, "cloud native", eks, serverless]
+  - name: Software Dev
+    color: "#22c55e"
+    keywords: [python, rust, golang, javascript, typescript, "software engineering", devops, "open source", github, compiler, framework, release]
+  - name: Movies / Entertainment
+    color: "#eab308"
+    keywords: [movie, film, trailer, series, "box office", netflix, marvel, dc, streaming, "tv show", cinema, season]
+
+# ----------------------------------------------------------------------------
+# SOURCES: each is a feed. type is "news" or "video". category is a free label.
+# YouTube channels use:
+#   https://www.youtube.com/feeds/videos.xml?channel_id=<CHANNEL_ID>
+# ----------------------------------------------------------------------------
+sources:
+  # ---- Security news ----
+  - {name: The Hacker News,       type: news, category: Security,     url: "https://feeds.feedburner.com/TheHackersNews"}
+  - {name: BleepingComputer,      type: news, category: Security,     url: "https://www.bleepingcomputer.com/feed/"}
+  - {name: Krebs on Security,     type: news, category: Security,     url: "https://krebsonsecurity.com/feed/"}
+  - {name: Dark Reading,          type: news, category: Security,     url: "https://www.darkreading.com/rss.xml"}
+  - {name: SecurityWeek,          type: news, category: Security,     url: "https://feeds.feedburner.com/securityweek"}
+  - {name: The Register Security, type: news, category: Security,     url: "https://www.theregister.com/security/headlines.atom"}
+  - {name: Help Net Security,     type: news, category: Security,     url: "https://www.helpnetsecurity.com/feed/"}
+  - {name: Schneier on Security,  type: news, category: Security,     url: "https://www.schneier.com/feed/atom/"}
+  - {name: SANS ISC Diary,        type: news, category: Security,     url: "https://isc.sans.edu/rssfeed_full.xml"}
+  # ---- Offensive / web / exploit research ----
+  - {name: PortSwigger Research,  type: news, category: Research,     url: "https://portswigger.net/research/rss"}
+  - {name: Google Project Zero,   type: news, category: Research,     url: "https://googleprojectzero.blogspot.com/feeds/posts/default"}
+  - {name: Zero Day Initiative,   type: news, category: Research,     url: "https://www.thezdi.com/blog?format=RSS"}
+  - {name: Trail of Bits,         type: news, category: Research,     url: "https://blog.trailofbits.com/feed/"}
+  - {name: Check Point Research,  type: news, category: Research,     url: "https://research.checkpoint.com/feed/"}
+  # ---- Firmware / hardware / wireless-RF ----
+  - {name: Quarkslab,             type: news, category: Firmware,     url: "https://blog.quarkslab.com/feeds/all.rss.xml"}
+  - {name: Hackaday,              type: news, category: Hardware,     url: "https://hackaday.com/feed/"}
+  - {name: RTL-SDR,               type: news, category: Hardware,     url: "https://www.rtl-sdr.com/feed/"}
+  - {name: Flipper Zero Blog,     type: news, category: Hardware,     url: "https://blog.flipper.net/rss/"}
+  # ---- Malware / RE / threat intel / advisories ----
+  - {name: CISA Advisories,       type: news, category: ThreatIntel,  url: "https://www.cisa.gov/cybersecurity-advisories/all.xml"}
+  - {name: Cisco Talos,           type: news, category: ThreatIntel,  url: "https://blog.talosintelligence.com/rss/"}
+  - {name: Unit 42,               type: news, category: ThreatIntel,  url: "https://unit42.paloaltonetworks.com/feed/"}
+  - {name: Microsoft Security Blog, type: news, category: ThreatIntel, url: "https://www.microsoft.com/en-us/security/blog/feed/"}
+  - {name: Malwarebytes Labs,     type: news, category: ThreatIntel,  url: "https://www.malwarebytes.com/blog/feed/index.xml"}
+  - {name: The DFIR Report,       type: news, category: ThreatIntel,  url: "https://thedfirreport.com/feed/"}
+  # ---- SOC / blue-team ----
+  - {name: Wazuh Blog,            type: news, category: SOC,          url: "https://wazuh.com/feed/"}
+  - {name: Elastic Security Labs, type: news, category: SOC,          url: "https://www.elastic.co/security-labs/rss/feed.xml"}
+  # ---- AI / LLM security ----
+  - {name: Embrace The Red,       type: news, category: AI,           url: "https://embracethered.com/blog/index.xml"}
+  # ---- Software dev (home interest) ----
+  - {name: Hacker News (front),   type: news, category: Dev,          url: "https://hnrss.org/frontpage?points=100"}
+  # (InfoQ was dropped: its article pages refuse non-browser readers, so
+  #  every story was teaser-only and could never be shown in full.)
+  - {name: GitHub Blog,           type: news, category: Dev,          url: "https://github.blog/feed/"}
+  # ---- Cloud ----
+  - {name: AWS Security Blog,     type: news, category: Cloud,        url: "https://aws.amazon.com/blogs/security/feed/"}
+  # ---- Movies (home interest) ----
+  - {name: SlashFilm,             type: news, category: Movies,       url: "https://www.slashfilm.com/feed/"}
+  - {name: Variety,               type: news, category: Movies,       url: "https://variety.com/feed/"}
+  # ---- Video (YouTube) -- edit channel_id to taste ----
+  - {name: John Hammond,          type: video, category: Security,    url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCVeW9qkBjo3zosnqUbG7CFw"}
+  - {name: LiveOverflow,          type: video, category: Security,    url: "https://www.youtube.com/feeds/videos.xml?channel_id=UClcE-kVhqyiHCcjYwcpfj9w"}
+  - {name: IppSec,                type: video, category: Security,    url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCa6eh7gCkpPo5XXUDfygQQA"}
+  - {name: NetworkChuck,          type: video, category: Security,    url: "https://www.youtube.com/feeds/videos.xml?channel_id=UC9x0AN7BWHpCDHSm9NiJFJQ"}
+  - {name: David Bombal,          type: video, category: Security,    url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCP7WmQ_U4GB3K51Od9QvM0w"}
